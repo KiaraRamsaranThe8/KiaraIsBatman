@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Fade-In Hero</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .hero-container {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+
+        .hero-title.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.4s ease-out 0.3s, transform 1.4s ease-out 0.3s, box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .hero-button.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-button:hover {
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4), 0 0 20px rgba(255, 107, 107, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .hero-button:active {
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-title, .hero-button {
+                transition: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-button {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-container">
+        <h1 class="hero-title">Welcome to the Future</h1>
+        <button class="hero-button">Get Started</button>
+    </div>
+
+    <script>
+        // Trigger animations on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.querySelector('.hero-title').classList.add('animate');
+                document.querySelector('.hero-button').classList.add('animate');
+            }, 100);
+        });
+
+        // Button click interaction (extending existing pattern)
+        document.querySelector('.hero-button').addEventListener('click', function() {
+            // Placeholder for call-to-action
+            alert('Hero button clicked! (Replace with actual functionality)');
+        });
+    </script>
+</body>
+</html>

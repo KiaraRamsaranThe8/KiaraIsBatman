@@ -1,0 +1,65 @@
+version: "1.0.0"
+generatedBy: "edp-6-mcp"
+timestamp: "2025-09-21T16:53:00Z"
+originalIntent: "Implement Hero Section Animation with Interactive Button per PRD requirements - animated entrance effects for main title and interactive button with hover effects, leveraging existing vanilla HTML/CSS/JS patterns"
+scope:
+  allowedPaths:
+    - "index.html"
+    - "prd.md"
+  forbiddenPaths:
+    - ".git/"
+    - ".claude/"
+    - "mcp.json"
+  newFiles: []
+apiContracts:
+  - name: "heroTitleAnimation"
+    type: "function"
+    params:
+      - name: "element"
+        type: "HTMLElement"
+    returns: "void"
+    required: true
+  - name: "heroButtonHover"
+    type: "css-class"
+    params:
+      - name: "hover-state"
+        type: "pseudo-class"
+    returns: "visual-effects"
+    required: true
+acceptanceCriteria:
+  - id: "AC-001"
+    description: "Hero title entrance animation within timing requirements"
+    given: "Page loads with hero title initially hidden"
+    when: "DOM content is loaded"
+    then: "Title animates into view within 1-1.5 seconds using smooth transitions"
+  - id: "AC-002"
+    description: "Interactive button hover effects"
+    given: "Button is rendered with default styling"
+    when: "User hovers over button"
+    then: "Button displays glowing effect and shadow deepens with 0.3s transition"
+  - id: "AC-003"
+    description: "GPU-accelerated animations for performance"
+    given: "Animations are implemented"
+    when: "Animations execute"
+    then: "Only transform and opacity properties used for smooth 60fps performance"
+  - id: "AC-004"
+    description: "Accessibility compliance maintained"
+    given: "Animations are active"
+    when: "User has reduced motion preferences"
+    then: "Animations respect prefers-reduced-motion and remain screen reader accessible"
+  - id: "AC-005"
+    description: "Responsive behavior across devices"
+    given: "Hero section is implemented"
+    when: "Viewed on different screen sizes"
+    then: "Text and button scale appropriately from mobile to desktop"
+nonGoals:
+  - "Full page redesign beyond hero section"
+  - "Complex JavaScript animation libraries"
+  - "Backend integration or data persistence"
+  - "Advanced user authentication or routing"
+  - "Multi-page navigation system"
+complexityBudget:
+  maxNewFunctions: 3
+  maxNewFiles: 0
+  maxLinesOfCode: 150
+  maxDependencies: 0

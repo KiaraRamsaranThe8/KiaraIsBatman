@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Color Changer Page</title>
+    <title>Hero Animation with Color Changer</title>
     <style>
         body {
             margin: 0;
@@ -12,38 +12,164 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: Arial, sans-serif;
+            font-family: 'Arial', sans-serif;
             font-size: 24px;
             color: white;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-            cursor: pointer;
-            transition: background-color 0.5s ease;
-            background-color: #3498db;
+            background: radial-gradient(ellipse at center, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+            overflow: hidden;
+            position: relative;
         }
 
-        .message {
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(240, 147, 251, 0.2) 0%, transparent 50%);
+            animation: backgroundPulse 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .hero-section {
             text-align: center;
-            user-select: none;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 8px 32px rgba(255, 107, 107, 0.5);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+            animation: gradientShift 3s ease-in-out infinite;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-title.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4), 0 0 20px rgba(118, 75, 162, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.4s ease-out 0.3s, transform 1.4s ease-out 0.3s, all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .hero-button.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-button:hover {
+            background-position: 100% 0%;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6), 0 0 30px rgba(240, 147, 251, 0.4);
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .hero-button:hover::before {
+            left: 100%;
+        }
+
+        .hero-button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-title, .hero-button {
+                transition: none;
+                opacity: 1;
+                transform: none;
+            }
+            .hero-title {
+                animation: none;
+            }
+            body::before {
+                animation: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-button {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="message">Click anywhere to change color</div>
+    <div class="hero-section">
+        <h1 class="hero-title">Welcome to the Future</h1>
+        <button class="hero-button">Get Started</button>
+    </div>
 
     <script>
-        function getRandomColor() {
-            const letters = '0123456789ABCDEF';
-            let color = '#';
-            for (let i = 0; i < 6; i++) {
-                color += letters[Math.floor(Math.random() * 16)];
-            }
-            return color;
-        }
 
-        document.body.addEventListener('click', function() {
-            const newColor = getRandomColor();
-            document.body.style.backgroundColor = newColor;
+        // Hero entrance animation
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.querySelector('.hero-title').classList.add('animate');
+                document.querySelector('.hero-button').classList.add('animate');
+            }, 100);
         });
+
+        // Hero button interaction
+        document.querySelector('.hero-button').addEventListener('click', function() {
+            alert('Hero button clicked! (Replace with actual functionality)');
+        });
+
     </script>
 </body>
 </html>
